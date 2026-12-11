@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Редагувати пост</title>
+</head>
+<body>
+  <nav>
+    <a href="/">Головна</a> |
+    <a href="/posts">Усі пости</a> |
+    <a href="/add-post">Додати пост</a>
+  </nav>
+
+  <h1>Редагувати пост</h1>
+  <form action="/edit-post/<%= post._id %>" method="POST">
+    <div>
+      <label for="title">Заголовок:</label><br />
+      <input type="text" id="title" name="title" value="<%= post.title %>" required />
+    </div>
+    <br />
+    <div>
+      <label for="description">Опис поста:</label><br />
+      <textarea id="description" name="description" rows="4" cols="40" required><%= post.description %></textarea>
+    </div>
+    <br />
+    <div>
+      <label for="author">Автор:</label><br />
+      <input type="text" id="author" name="author" value="<%= post.author %>" required />
+    </div>
+    <br />
+    <button type="submit">Зберегти зміни</button>
+    <a href="/posts" style="margin-left: 10px;">Скасувати</a>
+  </form>
+</body>
+</html>

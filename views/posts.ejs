@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Усі пости</title>
+</head>
+<body>
+  <nav>
+    <a href="/">Головна</a> |
+    <a href="/posts">Усі пости</a> |
+    <a href="/add-post">Додати пост</a>
+  </nav>
+
+  <h1>Список постів</h1>
+
+  <% if (posts && posts.length > 0) { %>
+    <% posts.forEach((post) => { %>
+      <div style="border: 1px solid #ccc; padding: 12px; margin-bottom: 12px; max-width: 600px;">
+        <h3><%= post.title %></h3>
+        <% if (post.description) { %>
+          <p><%= post.description %></p>
+        <% } %>
+        <p><small>Автор: <strong><%= post.author %></strong></small></p>
+
+        <a href="/edit-post/<%= post._id %>">Редагувати</a>
+        <form action="/delete-post/<%= post._id %>" method="POST" style="display: inline; margin-left: 10px;">
+          <button type="submit">Видалити</button>
+        </form>
+      </div>
+    <% }) %>
+  <% } else { %>
+    <p>Поки що немає жодного поста.</p>
+  <% } %>
+</body>
+</html>
